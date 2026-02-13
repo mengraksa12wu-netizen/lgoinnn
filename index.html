@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Moon Coffee | Portal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+      
+        :root {
+            --primary-gradient: linear-gradient(45deg, #007bff, #00ff88);
+            --dark-bg: #121212;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            transition: 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* --- LOGIN SECTION --- */
+        #login-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cool-title {
+            font-weight: 800;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: none;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+        }
+
+        .btn-cool {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            transition: 0.3s;
+        }
+
+        /* --- MAIN WEBSITE SECTION --- */
+        #main-content {
+            display: none; /* Hidden until login */
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .nav-user-email {
+            color: #00ff88 !important;
+            font-weight: 600;
+            margin-right: 15px;
+            font-size: 0.9rem;
+            background: rgba(0, 255, 136, 0.1); 
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80') center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        .menu-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+            background: white;
+        }
+        
+        .menu-card:hover { transform: translateY(-10px); }
+        
+        .menu-card img {
+            border-radius: 10px;
+            margin-bottom: 15px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="login-card">
+            <h1 class="cool-title">Luna Moon</h1>
+            <p class="text-center text-muted small mb-4">Join our club! New emails register automatically.</p>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="fw-bold">Email address</label>
+                    <input type="email" id="emailInput" class="form-control" placeholder="customer@mail.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="fw-bold">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="pwdInput" placeholder="your password" required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePass">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-cool w-100">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">Luna Moon Coffee</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        
+                        <li class="nav-item">
+                            <span id="displayUser" class="nav-user-email d-none d-lg-inline"></span>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="btn btn-danger btn-sm mt-1" onclick="logout()">Logout</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <section id="home" class="hero">
+            <div class="container text-center">
+                <h1 data-aos="fade-right" class="display-3 fw-bold">Craft Coffee. Calm Space.</h1>
+                <p data-aos="fade-up" class="lead">A modern café serving premium coffee and handmade pastries.</p>
+                <a href="#menu" class="btn btn-outline-light btn-lg mt-4">View Menu</a>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding" data-aos="fade-up">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80" class="img-fluid rounded-4 shadow" alt="Cafe">
+                    </div>
+                    <div class="col-lg-6 mt-4 mt-lg-0">
+                        <h2 class="mb-4 display-5 fw-bold">About Our Café</h2>
+                        <p>Luna Moon Coffee is a contemporary café designed for people who appreciate quality coffee and a relaxing environment. We carefully source our beans and brew each cup with precision.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="section-padding bg-light" data-aos="fade-up">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold">Our Menu</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card menu-card p-3">
+                            <img src="https://images.unsplash.com/photo-1510707513151-471d14e1e8b6?auto=format&fit=crop&q=80" alt="Espresso">
+                            <h5>Espresso</h5>
+                            <span class="fw-bold d-block mb-2">$2.50</span>
+                            <button class="btn btn-dark w-100">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card menu-card p-3">
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80" alt="Cappuccino">
+                            <h5>Cappuccino</h5>
+                            <span class="fw-bold d-block mb-2">$3.50</span>
+                            <button class="btn btn-dark w-100">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card menu-card p-3">
+                            <img src="https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&q=80" alt="Latte">
+                            <h5>Iced Latte</h5>
+                            <span class="fw-bold d-block mb-2">$4.00</span>
+                            <button class="btn btn-dark w-100">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding" data-aos="fade-up">
+            <div class="container text-center">
+                <h2 class="display-5 fw-bold mb-4">Contact Us</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <i class="fas fa-map-marker-alt fa-2x mb-3 text-primary"></i>
+                        <p>Toxic Coffee, Phnom Penh</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-envelope fa-2x mb-3 text-primary"></i>
+                        <p>MengRaksa12.@gmail.com</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-phone fa-2x mb-3 text-primary"></i>
+                        <p>+855 099 429 918</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container text-center">
+                <p class="mb-1">© Toxic Coffee 2026</p>
+                <small>Multi-User Portal v2.0</small>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('emailInput');
+        const pwdInput = document.getElementById('pwdInput');
+        const displayUser = document.getElementById('displayUser');
+
+        loginForm.onsubmit = function(e) {
+            e.preventDefault();
+            
+            const typedEmail = emailInput.value;
+            const typedPass = pwdInput.value;
+
+            // 1. Get the list of all registered users from browser memory
+            let userList = JSON.parse(localStorage.getItem('cafeMasterList')) || [];
+
+            // 2. Try to find if this specific email is already registered
+            let foundUser = userList.find(user => user.email === typedEmail);
+
+            if (!foundUser) {
+                // NEW CUSTOMER: Register them and save to the list
+                userList.push({ email: typedEmail, pass: typedPass });
+                localStorage.setItem('cafeMasterList', JSON.stringify(userList));
+                alert("Welcome! Your new account has been registered.");
+                accessGranted(typedEmail);
+            } else {
+                // EXISTING CUSTOMER: Check if the password matches their saved one
+                if (foundUser.pass === typedPass) {
+                    accessGranted(typedEmail);
+                } else {
+                    alert("❌ WRONG PASSWORD for " + typedEmail + "!");
+                    pwdInput.value = ""; 
+                }
+            }
+        };
+
+        function accessGranted(email) {
+            // Automatically put the email in the Navbar
+            displayUser.innerText = email;
+            
+            // Hide login and show website
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.body.style.backgroundColor = 'white';
+            window.scrollTo(0, 0);
+        }
+
+        function logout() {
+            window.location.reload(); 
+        }
+
+        // Eye Icon Toggle
+        document.getElementById('togglePass').onclick = function() {
+            const type = pwdInput.type === 'password' ? 'text' : 'password';
+            pwdInput.type = type;
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        };
+    </script>
+</body>
+</html>
